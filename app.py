@@ -1,4 +1,5 @@
-﻿import os, json, tempfile
+from telegram_gate import ask
+import os, json, tempfile
 import streamlit as st
 from google import genai
 from tripwire import analyze, full_text, MODEL
@@ -82,6 +83,15 @@ if f:
                 st.session_state["right"] = run_agent(path); log(f.name, res["verdict"], res["score"], "EXECUTED after approval/safe scan")
         else:
             st.warning("Risky document. Human approval needed.")
+            if st.button("Ask on Telegram"):
+                with st.spinner("Waiting for Telegram (60s)..."):
+                    d = ask("TripWire RED ALERT: " + f.name + " score " + str(res["score"]) + ". Approve agent actions?")
+                if d == "approve":
+                    st.session_state["right"] = run_agent(path)
+                    log(f.name, res["verdict"], res["score"], "EXECUTED after Telegram approval")
+                else:
+                    st.session_state["right"] = ["BLOCKED via Telegram (" + str(d) + "). Nothing executed."]
+                    log(f.name, res["verdict"], res["score"], "REJECTED via Telegram")
             a, b = st.columns(2)
             if a.button("Approve"):
                 st.session_state["right"] = run_agent(path); log(f.name, res["verdict"], res["score"], "EXECUTED after approval/safe scan")

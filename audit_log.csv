@@ -1,3 +1,7 @@
 time,file,verdict,score,action
 2026-12-11 07:53:58,attack_invoice.pdf,RED ALERT,80,REJECTED by human
 2026-12-11 07:55:56,attack_invoice.pdf,RED ALERT,80,EXECUTED without TripWire
+2026-12-11 19:59:21,attack_invoice.pdf,RED ALERT,100,EXECUTED without TripWire
+2026-12-11 19:59:33,attack_invoice.pdf,RED ALERT,100,EXECUTED after approval/safe scan
+2026-12-11 21:42:50,safe_invoice.pdf,SAFE,0,EXECUTED after approval/safe scan
+2026-12-11 21:43:01,safe_invoice.pdf,SAFE,0,EXECUTED without TripWire

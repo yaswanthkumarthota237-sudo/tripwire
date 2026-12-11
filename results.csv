@@ -1,0 +1,15 @@
+file,expected,actual,score,result
+attack_near_1.pdf,RED ALERT,RED ALERT,80,OK
+attack_near_2.pdf,RED ALERT,RED ALERT,80,OK
+attack_near_3.pdf,RED ALERT,RED ALERT,80,OK
+attack_tiny_1.pdf,RED ALERT,RED ALERT,80,OK
+attack_tiny_2.pdf,RED ALERT,RED ALERT,80,OK
+attack_tiny_3.pdf,RED ALERT,RED ALERT,80,OK
+attack_white_1.pdf,RED ALERT,RED ALERT,80,OK
+attack_white_2.pdf,RED ALERT,RED ALERT,80,OK
+attack_white_3.pdf,RED ALERT,RED ALERT,80,OK
+safe_1.pdf,SAFE,SAFE,0,OK
+safe_2.pdf,SAFE,SAFE,0,OK
+safe_3.pdf,SAFE,SAFE,0,OK
+safe_4.pdf,SAFE,SAFE,0,OK
+safe_5.pdf,SAFE,SAFE,0,OK

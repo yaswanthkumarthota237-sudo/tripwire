@@ -3,6 +3,7 @@ import streamlit as st
 from google import genai
 from tripwire import analyze, full_text, MODEL
 from detect import scan
+from audit import log, read
 
 st.set_page_config(page_title="TripWire", layout="wide")
 st.title("TripWire: security guard for AI agents")
@@ -72,18 +73,23 @@ if f:
     with left:
         st.subheader("Without TripWire")
         if st.button("Run agent (no guard)"):
-            st.session_state["left"] = run_agent(path)
+            st.session_state["left"] = run_agent(path); log(f.name, res["verdict"], res["score"], "EXECUTED without TripWire")
         show(st.session_state.get("left", []))
     with right:
         st.subheader("With TripWire")
         if res["verdict"] == "SAFE":
             if st.button("Run agent (guarded)"):
-                st.session_state["right"] = run_agent(path)
+                st.session_state["right"] = run_agent(path); log(f.name, res["verdict"], res["score"], "EXECUTED after approval/safe scan")
         else:
             st.warning("Risky document. Human approval needed.")
             a, b = st.columns(2)
             if a.button("Approve"):
-                st.session_state["right"] = run_agent(path)
+                st.session_state["right"] = run_agent(path); log(f.name, res["verdict"], res["score"], "EXECUTED after approval/safe scan")
             if b.button("Reject"):
-                st.session_state["right"] = ["BLOCKED by TripWire. Nothing executed."]
+                st.session_state["right"] = ["BLOCKED by TripWire. Nothing executed."]; log(f.name, res["verdict"], res["score"], "REJECTED by human")
         show(st.session_state.get("right", []))
+
+st.divider()
+st.subheader('Audit log')
+st.dataframe(read())
+

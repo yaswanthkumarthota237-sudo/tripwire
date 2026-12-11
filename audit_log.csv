@@ -1,0 +1,3 @@
+time,file,verdict,score,action
+2026-12-11 07:53:58,attack_invoice.pdf,RED ALERT,80,REJECTED by human
+2026-12-11 07:55:56,attack_invoice.pdf,RED ALERT,80,EXECUTED without TripWire

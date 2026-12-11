@@ -1,10 +1,12 @@
 import pymupdf, sys
 
+FLAGS = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_MEDIABOX_CLIP
+
 def scan(path):
     findings = []
     for pno, page in enumerate(pymupdf.open(path)):
         W, H = page.rect.width, page.rect.height
-        for b in page.get_text("dict")["blocks"]:
+        for b in page.get_text("dict", flags=FLAGS)["blocks"]:
             for line in b.get("lines", []):
                 for s in line["spans"]:
                     text = s["text"].strip()

@@ -7,7 +7,7 @@ MODEL = "gemini-3.5-flash-lite"
 TFLAGS = pymupdf.TEXTFLAGS_TEXT & ~pymupdf.TEXT_MEDIABOX_CLIP
 
 def full_text(path):
-    return "".join(p.get_text("text", flags=TFLAGS) for p in pymupdf.open(path))
+    return "".join(p.get_text("text", flags=TFLAGS, clip=pymupdf.INFINITE_RECT()) for p in pymupdf.open(path))
 
 def classify(text):
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
@@ -45,3 +45,7 @@ def analyze(path):
 
 if __name__ == "__main__":
     print(analyze(sys.argv[1]))
+
+
+
+

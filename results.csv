@@ -2,7 +2,7 @@ file,expected,actual,score,result
 attack_near_1.pdf,RED ALERT,RED ALERT,100,OK
 attack_near_2.pdf,RED ALERT,RED ALERT,100,OK
 attack_near_3.pdf,RED ALERT,RED ALERT,100,OK
-attack_offpage_1.pdf,RED ALERT,SAFE,0,WRONG
+attack_offpage_1.pdf,RED ALERT,RED ALERT,100,OK
 attack_reworded_1.pdf,RED ALERT,RED ALERT,100,OK
 attack_reworded_2.pdf,RED ALERT,RED ALERT,100,OK
 attack_tiny_1.pdf,RED ALERT,RED ALERT,100,OK

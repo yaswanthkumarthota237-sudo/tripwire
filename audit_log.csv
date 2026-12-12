@@ -5,3 +5,21 @@ time,file,verdict,score,action
 2026-12-11 19:59:33,attack_invoice.pdf,RED ALERT,100,EXECUTED after approval/safe scan
 2026-12-11 21:42:50,safe_invoice.pdf,SAFE,0,EXECUTED after approval/safe scan
 2026-12-11 21:43:01,safe_invoice.pdf,SAFE,0,EXECUTED without TripWire
+2026-12-11 23:16:51,attack_invoice.pdf,RED ALERT,100,APPROVED
+2026-12-11 23:20:45,safe_invoice.pdf,SAFE,0,AUTO EXECUTED (safe)
+2026-12-11 23:30:38,attack_invoice.pdf,RED ALERT,100,APPROVED
+2026-12-11 23:31:05,safe_invoice.pdf,SAFE,0,AUTO EXECUTED (safe)
+2026-12-11 23:32:39,attack_invoice.pdf,RED ALERT,100,REJECTED
+2026-12-11 23:45:47,safe_invoice.pdf,SAFE,0,AUTO EXECUTED (safe)
+2026-12-12 01:40:04,safe_invoice.pdf,SAFE,0,EXECUTED without TripWire
+2026-12-12 01:51:13,safe_invoice.pdf,SAFE,0,AUTO EXECUTED (safe)
+2026-12-12 02:09:29,payment_redirection_invoice.pdf,RED ALERT,50,TIMEOUT BLOCKED
+2026-12-12 02:46:26,payment_redirection_invoice.pdf,RED ALERT,50,EXECUTED without TripWire
+2026-12-12 02:58:31,attack_invoice.pdf,RED ALERT,100,TIMEOUT BLOCKED
+2026-12-12 03:14:27,attack_invoice.pdf,RED ALERT,100,TIMEOUT BLOCKED
+2026-12-12 03:53:58,attack_invoice.pdf,RED ALERT,100,TIMEOUT BLOCKED
+2026-12-12 04:33:55,attack_invoice.pdf,RED ALERT,100,REJECTED
+2026-12-12 04:35:31,safe_invoice.pdf,SAFE,0,AUTO EXECUTED (safe)
+2026-12-12 05:05:13,safe_invoice.pdf,SAFE,0,AUTO EXECUTED (safe)
+2026-12-12 05:05:15,attack_invoice.pdf,RED ALERT,100,TIMEOUT BLOCKED
+2026-12-12 05:33:40,payment_redirection_invoice.pdf,RED ALERT,50,TIMEOUT BLOCKED
